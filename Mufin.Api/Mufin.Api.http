@@ -1,6 +1,4 @@
-@Mufin.Api_HostAddress = http://localhost:5106
+@Mufin.Api_HostAddress = https://localhost:7009
 
-GET {{Mufin.Api_HostAddress}}/weatherforecast/
-Accept: application/json
 
 ###
