@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Mufin.Api/Mufin.Api.csproj" />
+  <Project Path="Mufin.Application/Mufin.Application.csproj" />
+  <Project Path="Mufin.Domain/Mufin.Domain.csproj" />
+  <Project Path="Mufin.Infrastructure/Mufin.Infrastructure.csproj" />
+</Solution>
