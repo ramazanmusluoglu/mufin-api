@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.OpenApi;
+using Mufin.Api.Middleware;
 using Mufin.Application.Abstractions.Persistence;
 
 namespace Mufin.Api
@@ -11,6 +13,8 @@ namespace Mufin.Api
             IConfiguration configuration,
             IHostEnvironment environment)
         {
+            services.AddExceptionHandler<GlobalExceptionHandler>();
+
             string connectionString = configuration.GetConnectionString("DefaultConnection") ??
                 throw new InvalidOperationException("DefaultConnection bulunamadı.");
 
@@ -37,6 +41,24 @@ namespace Mufin.Api
                     return Task.CompletedTask;
                 });
             });
+
+            const string frontendPolicy = "Frontend";
+            string[] origins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy(frontendPolicy, policy =>
+                {
+                    policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod();
+                });
+            });
+
+            services.AddHealthChecks()
+                .AddCheck(
+                "self",
+                () => HealthCheckResult.Healthy(),
+                tags: ["live", "ready"])
+                .AddDbContextCheck<AppDbContext>("sql-server", tags: ["ready"]);
 
             return services;
 

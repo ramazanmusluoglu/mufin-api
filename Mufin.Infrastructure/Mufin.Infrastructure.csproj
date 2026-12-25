@@ -24,4 +24,8 @@
     <ProjectReference Include="..\Mufin.Domain\Mufin.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Persistence\" />
+  </ItemGroup>
+
 </Project>
