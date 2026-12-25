@@ -1,7 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Mufin.Application.Abstractions.Persistence;
 using Mufin.Domain.Entities;
 
-namespace Mufin.Application.Abstractions.Persistence
+namespace Mufin.Infrastructure.Persistence
 {
     public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IUnitOfWork
     {
