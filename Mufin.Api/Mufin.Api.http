@@ -1,4 +1,12 @@
 @Mufin.Api_HostAddress = https://localhost:7009
 
+# HEALTH
+###############################################
 
+GET {{Mufin.Api_HostAddress}}/health/live
+Accept:application/json
+###
+
+GET {{Mufin.Api_HostAddress}}/health/ready
+Accept:application/json
 ###
