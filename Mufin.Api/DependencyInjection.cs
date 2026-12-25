@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.OpenApi;
 using Mufin.Api.Middleware;
 using Mufin.Application.Abstractions.Authentication;
 using Mufin.Application.Abstractions.Persistence;
+using Mufin.Application.Features.Authentication;
 using Mufin.Infrastructure.Authentication;
 using Mufin.Infrastructure.Persistence;
 using Mufin.Infrastructure.Persistence.Repositories;
@@ -30,6 +32,9 @@ namespace Mufin.Api
 
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IPasswordHasher, AspNetCorePasswordHasher>();
+
+            services.AddScoped<IValidator<RegisterCommand>, RegisterValidator>();
+            services.AddScoped<RegisterHandler>();
 
 
             services.AddControllers();

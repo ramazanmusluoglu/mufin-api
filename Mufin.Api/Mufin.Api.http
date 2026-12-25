@@ -10,3 +10,15 @@ Accept:application/json
 GET {{Mufin.Api_HostAddress}}/health/ready
 Accept:application/json
 ###
+
+# AUTHENTICATON İŞLEMLERİ
+###############################################
+
+POST {{Mufin.Api_HostAddress}}/api/auth/register
+Content-Type:application/json
+{
+  "firstName":"Ramazan",
+  "lastName":"Musluoğlu",
+  "email":"ramazan@musluoglu.tr",
+  "password":"Ramazan-1967"
+}

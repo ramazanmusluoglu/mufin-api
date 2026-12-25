@@ -4,7 +4,7 @@ using Mufin.Domain.Entities;
 
 namespace Mufin.Infrastructure.Persistence.Configurations
 {
-    public sealed class UserConfiguration:IEntityTypeConfiguration<User>
+    public sealed class UserConfiguration : IEntityTypeConfiguration<User>
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
@@ -35,7 +35,7 @@ namespace Mufin.Infrastructure.Persistence.Configurations
                 .HasMaxLength(500)
                 .IsRequired();
 
-            builder.Property(p=>p.Role)
+            builder.Property(p => p.Role)
                 .IsRequired();
 
             builder.Property(p => p.CreatedAtUtc)
