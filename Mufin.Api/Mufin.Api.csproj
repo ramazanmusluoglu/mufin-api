@@ -20,10 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Mufin.Application\Mufin.Application.csproj" />
     <ProjectReference Include="..\Mufin.Infrastructure\Mufin.Infrastructure.csproj" />
   </ItemGroup>

@@ -1,7 +1,4 @@
 ﻿using Mufin.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Mufin.Domain.Entities
 {
@@ -27,8 +24,8 @@ namespace Mufin.Domain.Entities
                 throw new ArgumentException("E-posta boş olamaz", nameof(email));
 
             FirstName = firstName.Trim();
-            lastName = lastName.Trim();
-            Email= email.Trim();
+            LastName = lastName.Trim();
+            Email = email.Trim();
             NormalizedEmail = email.Trim().ToUpperInvariant();
             PasswordHash = passwordHash;
             Role = UserRole.User;
